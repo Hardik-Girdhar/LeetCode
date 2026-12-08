@@ -14,9 +14,33 @@
 // }
 
 
+// class Solution {
+//     public int majorityElement(int[] nums) {
+//         Arrays.sort(nums);
+//         return nums[nums.length/2];
+//     }
+// }
+
+
 class Solution {
     public int majorityElement(int[] nums) {
-        Arrays.sort(nums);
-        return nums[nums.length/2];
+        int count = 0;
+        int ele = -1;
+        int n = nums.length;
+
+        for(int num : nums){
+            if(ele == num){
+                count++;
+            }
+            else if(count == 0){
+                count = 1;
+                ele = num;
+            }
+            else{
+                count--;
+            }
+        }
+
+        return ele;
     }
 }
