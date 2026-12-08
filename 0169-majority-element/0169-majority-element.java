@@ -22,25 +22,45 @@
 // }
 
 
+
+
 class Solution {
     public int majorityElement(int[] nums) {
-        int count = 0;
-        int ele = -1;
-        int n = nums.length;
-
+        HashMap<Integer, Integer> map = new HashMap<>();
         for(int num : nums){
-            if(ele == num){
-                count++;
-            }
-            else if(count == 0){
-                count = 1;
-                ele = num;
-            }
-            else{
-                count--;
-            }
+            map.put(num, map.getOrDefault(num, 0) + 1);
         }
 
-        return ele;
+        for(Map.Entry<Integer, Integer> entry : map.entrySet()){
+            if(entry.getValue() > nums.length/2) return entry.getKey();
+        }
+
+
+        return 0;
     }
 }
+
+
+
+// class Solution {
+//     public int majorityElement(int[] nums) {
+//         int count = 0;
+//         int ele = -1;
+//         int n = nums.length;
+
+//         for(int num : nums){
+//             if(ele == num){
+//                 count++;
+//             }
+//             else if(count == 0){
+//                 count = 1;
+//                 ele = num;
+//             }
+//             else{
+//                 count--;
+//             }
+//         }
+
+//         return ele;
+//     }
+// }
